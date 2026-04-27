@@ -1,0 +1,45 @@
+import math
+
+# Base Class
+class Shape:
+    def calculate_area(self):
+        """Method to be overridden by subclasses."""
+        pass
+
+# Subclass for Rectangles
+class Rectangle(Shape):
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def calculate_area(self):
+        return self.width * self.height
+
+# Subclass for Triangles
+class Triangle(Shape):
+    def __init__(self, base, height):
+        self.base = base
+        self.height = height
+
+    def calculate_area(self):
+        return 0.5 * self.base * self.height
+
+# Subclass for Regular Polygons (e.g., Pentagon, Hexagon)
+class RegularPolygon(Shape):
+    def __init__(self, num_sides, side_length):
+        self.n = num_sides
+        self.s = side_length
+
+    def calculate_area(self):
+        # Formula: Area = (n * s^2) / (4 * tan(pi/n))
+        return (self.n * self.s**2) / (4 * math.tan(math.pi / self.n))
+
+# Usage Example
+shapes = [
+    Rectangle(10, 5),
+    Triangle(10, 5),
+    RegularPolygon(6, 10)  # Regular Hexagon
+]
+
+for shape in shapes:
+    print(f"Area of {type(shape).__name__}: {shape.calculate_area():.2f}")
